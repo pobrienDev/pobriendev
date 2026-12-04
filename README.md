@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="840" alt="Patrick O'Brien, Systems Automation, Cloud and Systems Administration, Identity and Access Management. Microsoft Entra ID, Azure, Microsoft 365, Terraform, Python and PowerShell. Baltimore, MD.">
+  <img src="assets/header-light.svg" width="840" alt="Patrick O'Brien, Automation and Systems Engineer, Cloud and Systems Administration, Identity and Access Management. Microsoft Entra ID, Azure, Microsoft 365, Terraform, Python and PowerShell. Baltimore, MD.">
 </picture>
 
 I work in IT and automate systems administration, starting with the identity layer and the
