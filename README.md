@@ -57,5 +57,5 @@ Everything above is built the way software is built: tests, CI on every pull req
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <img src="assets/stack-light.svg" width="592" alt="Microsoft Entra ID, Microsoft Graph API, Azure, Azure Functions, Terraform, GitHub Actions, Python, PowerShell, pytest, pandas, PostgreSQL, MySQL, Docker, TypeScript, JavaScript, React, FastAPI, Flask">
+  <img src="assets/stack-light.svg" width="692" alt="Microsoft Entra ID, Microsoft Graph API, Azure, Azure Functions, Terraform, GitHub Actions, Docker, Python, PowerShell, pytest, pandas, SAS, PostgreSQL, MySQL, TypeScript, JavaScript, React, FastAPI, Flask">
 </picture>

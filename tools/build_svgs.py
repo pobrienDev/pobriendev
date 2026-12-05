@@ -90,26 +90,33 @@ GRAPH = ('<g fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 
          '<circle cx="12" cy="4.5" r="2.6"/><circle cx="5" cy="18.5" r="2.6"/><circle cx="19" cy="18.5" r="2.6"/>')
 ENTRA = ('<path fill-rule="evenodd" d="M12 1.5 3.5 4.8v6.4c0 5.3 3.5 9.6 8.5 11.3 5-1.7 8.5-6 8.5-11.3V4.8L12 1.5zm0 5.2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 7.6c2.4 0 4.5 1.1 5.4 2.8A9.6 9.6 0 0 1 12 20.6a9.6 9.6 0 0 1-5.4-3.5c.9-1.700 3-2.800 5.4-2.800z"/>')
 
+# SAS has no CC0 logo, so its tile is plain lettering (not the official mark)
+SAS = (f'<text x="12" y="15.5" text-anchor="middle" font-family="{MONO}" font-size="10" font-weight="700">SAS</text>'
+       '<rect x="2.5" y="19" width="19" height="1.8" rx="0.9"/>')
+
 def stack(t):
     items = [  # label, source, colour (None = theme neutral)
       # row 1: identity, cloud, infrastructure
       ("Entra ID", ENTRA, None), ("Graph API", GRAPH, None), ("Azure", "microsoftazure", "#0078D4"),
       ("Azure Functions", "azurefunctions", "#0062AD" if t is THEMES["light"] else "#3999C6"),
       ("Terraform", "terraform", "#844FBA"), ("GitHub Actions", "githubactions", "#2088FF"),
+      ("Docker", "docker", "#2496ED"),
       # row 2: automation, testing, data
       ("Python", "python", "#3776AB"), ("PowerShell", "powershell", "#5391FE"), ("pytest", "pytest", "#0A9EDC"),
-      ("pandas", "pandas", None), ("PostgreSQL", "postgresql", "#4169E1"), ("MySQL", "mysql", "#4479A1"),
-      # row 3: application stack
-      ("Docker", "docker", "#2496ED"), ("TypeScript", "typescript", "#3178C6"),
+      ("pandas", "pandas", None), ("SAS", SAS, None), ("PostgreSQL", "postgresql", "#4169E1"), ("MySQL", "mysql", "#4479A1"),
+      # row 3: application stack (a short row, centred)
+      ("TypeScript", "typescript", "#3178C6"),
       ("JavaScript", "javascript", "#F7DF1E" if t is THEMES["dark"] else "#C9A500"),
       ("React", "react", "#61DAFB" if t is THEMES["dark"] else "#0A7EA4"), ("FastAPI", "fastapi", "#009688"), ("Flask", "flask", None),
     ]
-    cols, pitch_x, pitch_y, tw, th = 6, 100, 94, 92, 84
+    cols, pitch_x, pitch_y, tw, th = 7, 100, 94, 92, 84
     rows = -(-len(items) // cols)
     W, H = cols*pitch_x - (pitch_x - tw), rows*pitch_y - (pitch_y - th)
     tiles = []
     for i, (label, src, colour) in enumerate(items):
         x, y = (i % cols)*pitch_x, (i // cols)*pitch_y
+        if i // cols == rows - 1:                      # centre a short last row
+            x += (rows*cols - len(items)) * pitch_x / 2
         colour = colour or t["neutral"]
         glyph = src if src.startswith("<") else icon_path(src)
         stroke = f' stroke="{colour}"' if src is GRAPH else ""
