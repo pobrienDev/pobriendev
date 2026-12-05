@@ -30,6 +30,7 @@ Everything above is built the way software is built: tests, CI on every pull req
 **Data pipelines**
 
 - **[medicaid-enrollment-pipeline](https://github.com/pobriendev/medicaid-enrollment-pipeline)** — pulls public Medicaid and CHIP enrollment data from the CMS API, validates it with pandas, and upserts it into PostgreSQL every week from GitHub Actions. Reruns never duplicate rows, bad data stops before the load, and every run is logged to an audit table. 49 tests, including integration tests against a real Postgres in CI. [![CI status](https://github.com/pobrienDev/medicaid-enrollment-pipeline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pobrienDev/medicaid-enrollment-pipeline/actions/workflows/ci.yml)
+- **[synpuf-claims-pipeline](https://github.com/pobriendev/synpuf-claims-pipeline)** — SAS and Python pipeline for CMS DE-SynPUF synthetic Medicare claims (public data, no PHI). SAS builds the analysis tables, runs 44 data-quality checks and writes an Excel and PDF report; pandas independently recomputes all 24 KPI values from the raw files, and the run stops if the two differ. Four bugs planted in the SAS code were all caught, two of which left the SAS log clean. 210+ tests. [![CI status](https://github.com/pobrienDev/synpuf-claims-pipeline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pobrienDev/synpuf-claims-pipeline/actions/workflows/ci.yml)
 
 **Full-stack apps**
 
