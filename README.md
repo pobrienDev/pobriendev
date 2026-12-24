@@ -7,8 +7,8 @@ I work in IT and automate systems administration, starting with the identity lay
 infrastructure underneath it.
 At work, that is Python and PowerShell tooling on the Microsoft Graph API that automates onboarding
 and offboarding in a Microsoft 365 tenant of 400+ users across 100+ communities. On my own time,
-I codified that same identity layer as Terraform in a personal sandbox tenant: app registrations,
-Conditional Access policies with guardrails, and monitors for expiring credentials and stale accounts.
+in a personal sandbox tenant, I manage app registrations and Conditional Access policies as Terraform,
+with guardrails, and run a monitor for expiring credentials.
 
 Everything above is built the way software is built: tests, CI on every pull request, and a plan posted before any infrastructure changes. I also ship full-stack apps in React and FastAPI, both live.
 
